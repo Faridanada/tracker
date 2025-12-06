@@ -1,0 +1,18 @@
+name: pizza_repository
+description: The Repo that handle pizza.
+version: 1.0.0 # Optional but recommended
+environment:
+  # The latest stable Dart SDK is 3.10.1, so we recommend updating the constraint.
+  sdk: '>=3.9.2 <4.0.0' 
+
+dependencies: # <-- This must be here, unindented
+  # BASE FIREBASE PACKAGE (ALWAYS REQUIRED)
+  firebase_core: ^4.2.1     # Latest stable version
+  
+  # YOUR DESIRED PACKAGES
+  firebase_auth: ^6.1.2     # Latest stable version
+  cloud_firestore: ^6.1.0   # Latest stable version
+  
+  # For Flutter projects, the flutter SDK is often added as well:
+  # flutter:
+  #   sdk: flutter

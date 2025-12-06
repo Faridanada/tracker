@@ -1,0 +1,37 @@
+buildscript {
+    ext.kotlin_version = '1.8.10'
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.google.gms:google-services:4.3.15'
+       // classpath 'dev.flutter:flutter-gradle-plugin:1.0.0'
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+// -------------------------------------------------------------
+// Custom build directory setup
+// -------------------------------------------------------------
+rootProject.ext.newBuildDir = file(rootProject.layout.projectDirectory.dir("../../build"))
+rootProject.layout.buildDirectory.set(rootProject.ext.newBuildDir)
+
+subprojects {
+    project.layout.buildDirectory.set(rootProject.ext.newBuildDir.dir(project.name))
+}
+// -------------------------------------------------------------
+
+subprojects {
+    project.evaluationDependsOn(":app")
+}
+
+tasks.register('clean', Delete) {
+    delete rootProject.layout.buildDirectory
+}

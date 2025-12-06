@@ -1,0 +1,26 @@
+name: user_repository
+description: The Repo that handle user.
+version: 1.0.0 # Optional but recommended
+environment:
+  # It's highly recommended to use the latest stable Dart SDK constraint.
+  # As of my last update, a common stable range would be >=3.0.0 <4.0.0
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies: # <-- CRITICAL: Must be unindented at the top level
+  # BASE FIREBASE PACKAGE (ALWAYS REQUIRED)
+  # Do not list the same package twice. The version is attached to the package name.
+  firebase_core: ^4.2.1
+
+  # YOUR DESIRED PACKAGES
+  firebase_auth: ^6.1.2
+  cloud_firestore: ^6.1.0
+  rxdart: ^0.28.0
+
+# If this repository is meant to be used in a Flutter project, 
+# you should include the Flutter SDK dependency as shown below:
+# dependencies:
+#   flutter:
+#     sdk: flutter
+#
+# If this is a purely Dart package (not using any Flutter features),
+# you can omit the Flutter SDK.
